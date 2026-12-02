@@ -1,0 +1,1232 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/books.owl"
+         xmlns="http://example.org/books.owl#">
+
+<owl:Ontology rdf:about="http://example.org/books.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasAuthor">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <owl:inverseOf rdf:resource="#isAuthorOf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isAuthorOf">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Book"/>
+  <owl:inverseOf rdf:resource="#hasAuthor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasIllustrator">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Person"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasTargetAudience">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Audience"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#containsContent">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Content"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#partOfSeries">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Series"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#translationOf">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inLanguage">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Language"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#received">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#AwardWin"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ofAward">
+  <rdfs:domain rdf:resource="#AwardWin"/>
+  <rdfs:range rdf:resource="#LiteraryAward"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasPublisher">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Publisher"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasISBN">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#ISBN"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCopy">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#LibraryCopy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#heldBy">
+  <rdfs:domain rdf:resource="#LibraryCopy"/>
+  <rdfs:range rdf:resource="#Library"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#loanFor">
+  <rdfs:domain rdf:resource="#Loan"/>
+  <rdfs:range rdf:resource="#LibraryCopy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSequel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Book"/>
+  <owl:inverseOf rdf:resource="#hasPreviousBook"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasPreviousBook">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Book"/>
+  <owl:inverseOf rdf:resource="#hasSequel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#adaptationOf">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#LiteraryWork"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#editionOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#LiteraryWork"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#heldIn">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Library"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#hasCopy"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#heldBy"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:AnnotationProperty rdf:about="#dataRole"/>
+
+<owl:AnnotationProperty rdf:about="#sourceEvidence"/>
+
+<owl:AnnotationProperty rdf:about="#recordOrigin"/>
+
+<owl:AnnotationProperty rdf:about="#descriptionNote"/>
+
+<owl:Class rdf:about="#Book">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Fiction"/>
+        <rdf:Description rdf:about="#NonFiction"/>
+      </owl:unionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#Series">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Person">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Audience">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Person"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ChildrenAudience"/>
+        <rdf:Description rdf:about="#YoungAdultAudience"/>
+        <rdf:Description rdf:about="#AdultAudience"/>
+      </owl:unionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#Content">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MatureContent">
+  <rdfs:subClassOf rdf:resource="#Content"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Friendship">
+  <rdfs:subClassOf rdf:resource="#Content"/>
+  <owl:disjointWith rdf:resource="#MatureContent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LiteraryAward">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AwardWin">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ofAward"/>
+      <owl:someValuesFrom rdf:resource="#LiteraryAward"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Language">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fiction">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+  <owl:disjointWith rdf:resource="#NonFiction"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NonFiction">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fantasy">
+  <rdfs:subClassOf rdf:resource="#Fiction"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ChildrenAudience">
+  <rdfs:subClassOf rdf:resource="#Audience"/>
+</owl:Class>
+
+<owl:Class rdf:about="#YoungAdultAudience">
+  <rdfs:subClassOf rdf:resource="#Audience"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AdultAudience">
+  <rdfs:subClassOf rdf:resource="#Audience"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Organization">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Publisher">
+  <rdfs:subClassOf rdf:resource="#Organization"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ISBN">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hardcover">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Paperback">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EBook">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Audiobook">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EducationalContent">
+  <rdfs:subClassOf rdf:resource="#Content"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LiteraryWork">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Adaptation">
+  <rdfs:subClassOf rdf:resource="#LiteraryWork"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Library">
+  <rdfs:subClassOf rdf:resource="#Organization"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LibraryCopy">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Loan">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Author">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Person"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isAuthorOf"/>
+          <owl:someValuesFrom rdf:resource="#Book"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#TranslatedBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#translationOf"/>
+          <owl:someValuesFrom rdf:resource="#Book"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inLanguage"/>
+          <owl:someValuesFrom rdf:resource="#Language"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SeriesBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#partOfSeries"/>
+          <owl:someValuesFrom rdf:resource="#Series"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#IllustratedBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasIllustrator"/>
+          <owl:someValuesFrom rdf:resource="#Person"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#PictureBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#IllustratedBook"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTargetAudience"/>
+          <owl:someValuesFrom rdf:resource="#ChildrenAudience"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ChildrensFantasyBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Fantasy"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTargetAudience"/>
+          <owl:someValuesFrom rdf:resource="#ChildrenAudience"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ChildFriendlyBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#containsContent"/>
+          <owl:someValuesFrom rdf:resource="#Content"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#containsContent"/>
+          <owl:allValuesFrom>
+            <owl:Class>
+              <owl:complementOf rdf:resource="#MatureContent"/>
+            </owl:Class>
+          </owl:allValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#PrizeWinningBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#received"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#AwardWin"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#ofAward"/>
+                  <owl:someValuesFrom rdf:resource="#LiteraryAward"/>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AwardWinningAuthor">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Author"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isAuthorOf"/>
+          <owl:someValuesFrom rdf:resource="#PrizeWinningBook"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#DutchBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inLanguage"/>
+          <owl:hasValue rdf:resource="#dutch"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#PublishedBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasPublisher"/>
+          <owl:someValuesFrom rdf:resource="#Publisher"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#EducationalBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#containsContent"/>
+          <owl:someValuesFrom rdf:resource="#EducationalContent"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#YoungAdultBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTargetAudience"/>
+          <owl:someValuesFrom rdf:resource="#YoungAdultAudience"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#IllustratedEducationalBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#EducationalBook"/>
+        <rdf:Description rdf:about="#IllustratedBook"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ChildrensEducationalBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#EducationalBook"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTargetAudience"/>
+          <owl:someValuesFrom rdf:resource="#ChildrenAudience"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SequelBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasPreviousBook"/>
+          <owl:someValuesFrom rdf:resource="#Book"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#BookWithSequel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSequel"/>
+          <owl:someValuesFrom rdf:resource="#Book"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AdaptedBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#adaptationOf"/>
+          <owl:someValuesFrom rdf:resource="#LiteraryWork"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LibraryAvailableBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCopy"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#LibraryCopy"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#heldBy"/>
+                  <owl:someValuesFrom rdf:resource="#Library"/>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#MonolingualBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Book"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inLanguage"/>
+          <owl:onClass rdf:resource="#Language"/>
+          <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#TranslatedChildrenBook">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#TranslatedBook"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTargetAudience"/>
+          <owl:someValuesFrom rdf:resource="#ChildrenAudience"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#dutch">
+  <rdf:type rdf:resource="#Language"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Dutch language.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project vocabulary / language individual.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theHobbit">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fantasy"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <hasAuthor rdf:resource="#jrrTolkien"/>
+  <hasCopy rdf:resource="#hobbitCopy1"/>
+  <editionOf rdf:resource="#hobbitWork"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A representative published edition of The Hobbit; no longer used as the abstract work.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#deHobbit">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Book"/>
+  <translationOf rdf:resource="#theHobbit"/>
+  <editionOf rdf:resource="#hobbitWork"/>
+  <hasAuthor rdf:resource="#jrrTolkien"/>
+  <inLanguage rdf:resource="#dutch"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dutch translated edition of The Hobbit; linked to the same underlying literary work.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hpGobletOfFire">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fantasy"/>
+  <hasAuthor rdf:resource="#jkRowling"/>
+  <partOfSeries rdf:resource="#harryPotter"/>
+  <received rdf:resource="#w1"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harry Potter and the Goblet of Fire, a fantasy book in the Harry Potter series.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.thehugoawards.org/hugo-history/2001-hugo-awards/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#harryPotter">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Series"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Harry Potter book series.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://stories.jkrowling.com/faqs/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#w1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#AwardWin"/>
+  <ofAward rdf:resource="#hugoAward"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reified award-win event for Harry Potter and the Goblet of Fire.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.thehugoawards.org/hugo-history/2001-hugo-awards/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hugoAward">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#LiteraryAward"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Hugo Award, represented as a literary award.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.thehugoawards.org/hugo-history/2001-hugo-awards/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#jkRowling">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J.K. Rowling.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://stories.jkrowling.com/faqs/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#nijntje">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Book"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#containsContent"/>
+      <owl:allValuesFrom rdf:resource="#Friendship"/>
+    </owl:Restriction>
+  </rdf:type>
+  <hasAuthor rdf:resource="#dickBruna"/>
+  <hasIllustrator rdf:resource="#dickBruna"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <containsContent rdf:resource="#friendshipContent"/>
+  <inLanguage rdf:resource="#dutch"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Dutch Nijntje/Miffy picture-book record. The local closure is intentionally retained only for this individual.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.miffy.com/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dickBruna">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dick Bruna, author and illustrator of Nijntje.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.miffy.com/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#penguinRandomHouse">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Publisher"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Publisher individual used for The Hobbit hardcover edition.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.penguinrandomhouse.com/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#isbn9780451524935">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#ISBN"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ISBN individual linked to the Nineteen Eighty-Four edition.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.penguinrandomhouse.com/books/326569/1984-by-george-orwell-with-a-foreword-by-thomas-pynchon/9780451524935/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#nineteenEightyFour">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasISBN rdf:resource="#isbn9780451524935"/>
+  <hasAuthor rdf:resource="#georgeOrwell"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A specific edition record for Nineteen Eighty-Four by George Orwell.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.penguinrandomhouse.com/books/326569/1984-by-george-orwell-with-a-foreword-by-thomas-pynchon/9780451524935/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theHobbitHardcover">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Hardcover"/>
+  <editionOf rdf:resource="#hobbitWork"/>
+  <hasAuthor rdf:resource="#jrrTolkien"/>
+  <hasPublisher rdf:resource="#penguinRandomHouse"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hardcover edition of The Hobbit, linked to the abstract work.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theHobbitPaperback">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Paperback"/>
+  <editionOf rdf:resource="#hobbitWork"/>
+  <hasAuthor rdf:resource="#jrrTolkien"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paperback edition of The Hobbit, linked to the abstract work.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theHobbitEbook">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#EBook"/>
+  <editionOf rdf:resource="#hobbitWork"/>
+  <hasAuthor rdf:resource="#jrrTolkien"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Electronic edition of The Hobbit, linked to the abstract work.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theHobbitAudio">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Audiobook"/>
+  <editionOf rdf:resource="#hobbitWork"/>
+  <hasAuthor rdf:resource="#jrrTolkien"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Audiobook edition of The Hobbit, linked to the abstract work.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#centralLibrary">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Library"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The library holding the recorded Hobbit copy.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic library / circulation test data; not a claim about a real institution or transaction.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hobbitCopy1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#LibraryCopy"/>
+  <heldBy rdf:resource="#centralLibrary"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A particular copy of The Hobbit held by Central Library.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic library / circulation test data; not a claim about a real institution or transaction.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#loan1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Loan"/>
+  <loanFor rdf:resource="#hobbitCopy1"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A loan record for the Hobbit library copy.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic library / circulation test data; not a claim about a real institution or transaction.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#youngAdultAudience">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#YoungAdultAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Named audience individual representing young-adult readers.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project vocabulary.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mathContent">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#EducationalContent"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic educational-content individual used to test educational-book classification.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data; not a claim about a real publication.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mathBook">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#NonFiction"/>
+  <containsContent rdf:resource="#mathContent"/>
+  <hasIllustrator rdf:resource="#illustratorX"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic non-fiction example used to test educational and illustrated-book classifications.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data; not a claim about a real publication.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#childrenAudience">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#ChildrenAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Named audience individual representing child readers; not a child person.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project vocabulary.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bookYA">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasTargetAudience rdf:resource="#youngAdultAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic fiction book used to test the YoungAdultBook definition.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data; not a claim about a real publication.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hobbitWork">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#LiteraryWork"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The abstract literary work underlying the various editions of The Hobbit.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bookAdaptation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <adaptationOf rdf:resource="#hobbitWork"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic book adapted from the Hobbit literary work, used to test AdaptedBook.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data; not a claim about a real publication.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bookA">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasSequel rdf:resource="#bookB"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic first book in a two-book sequel example.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data; not a claim about a real publication.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bookB">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Existing in OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic second book in a two-book sequel example.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data; not a claim about a real publication.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#jrrTolkien">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J.R.R. Tolkien, author of The Hobbit.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tolkienestate.com/writing/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#csLewis">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C.S. Lewis, author of The Lion, the Witch and the Wardrobe.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.cslewis.com/us/about-cs-lewis/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#janeAusten">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jane Austen, author of Pride and Prejudice.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://anthology.lib.virginia.edu/work/Austen/austen-pride</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ebWhite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E.B. White, author of Charlotte's Web.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.caa.com/entertainmenttalent/books/author/e-b-white/book/charlottes-web/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ericCarle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Eric Carle, author and illustrator of The Very Hungry Caterpillar.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://eric-carle.com/about-eric-carle/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#roaldDahl">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Roald Dahl, author of Matilda.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.roalddahl.com/stories/matilda</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#georgeOrwell">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">George Orwell, author of Animal Farm and Nineteen Eighty-Four.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.orwellfoundation.com/the-orwell-foundation/about/about-george-orwell/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#loisLowry">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lois Lowry, author of The Giver.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.ala.org/winner/giver</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theLionWitchWardrobe">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fantasy"/>
+  <hasAuthor rdf:resource="#csLewis"/>
+  <partOfSeries rdf:resource="#chroniclesOfNarnia"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <inLanguage rdf:resource="#english"/>
+  <containsContent rdf:resource="#adventureContent"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Lion, the Witch and the Wardrobe, a fantasy title in The Chronicles of Narnia.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.cslewisinstitute.org/resources/the-lion-the-witch-and-the-wardrobe/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#prideAndPrejudice">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasAuthor rdf:resource="#janeAusten"/>
+  <inLanguage rdf:resource="#english"/>
+  <hasTargetAudience rdf:resource="#adultAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pride and Prejudice, a work of fiction by Jane Austen.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://anthology.lib.virginia.edu/work/Austen/austen-pride</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#charlottesWeb">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasAuthor rdf:resource="#ebWhite"/>
+  <inLanguage rdf:resource="#english"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <containsContent rdf:resource="#friendshipContent"/>
+  <hasCopy rdf:resource="#charlottesWebCopy1"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Charlotte's Web by E.B. White; a child-audience fiction book with a library copy.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.caa.com/entertainmenttalent/books/author/e-b-white/book/charlottes-web/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#veryHungryCaterpillar">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasAuthor rdf:resource="#ericCarle"/>
+  <hasIllustrator rdf:resource="#ericCarle"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Very Hungry Caterpillar, written and illustrated by Eric Carle.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.penguinrandomhouse.com/books/301943/the-very-hungry-caterpillar-by-eric-carle/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#matilda">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasAuthor rdf:resource="#roaldDahl"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <inLanguage rdf:resource="#english"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Matilda by Roald Dahl.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.roalddahl.com/stories/matilda</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#animalFarm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasAuthor rdf:resource="#georgeOrwell"/>
+  <inLanguage rdf:resource="#english"/>
+  <hasTargetAudience rdf:resource="#adultAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Farm by George Orwell.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/animal-farm/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theGiver">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fiction"/>
+  <hasAuthor rdf:resource="#loisLowry"/>
+  <hasTargetAudience rdf:resource="#youngAdultAudience"/>
+  <inLanguage rdf:resource="#english"/>
+  <received rdf:resource="#w2"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Giver by Lois Lowry; 1994 John Newbery Medal winner.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.ala.org/winner/giver</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#philosophersStone">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fantasy"/>
+  <hasAuthor rdf:resource="#jkRowling"/>
+  <partOfSeries rdf:resource="#harryPotter"/>
+  <hasSequel rdf:resource="#chamberOfSecrets"/>
+  <inLanguage rdf:resource="#english"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harry Potter and the Philosopher's Stone, first book in the series.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://stories.jkrowling.com/faqs/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#chamberOfSecrets">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Fantasy"/>
+  <hasAuthor rdf:resource="#jkRowling"/>
+  <partOfSeries rdf:resource="#harryPotter"/>
+  <inLanguage rdf:resource="#english"/>
+  <hasTargetAudience rdf:resource="#childrenAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harry Potter and the Chamber of Secrets, second book in the series.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://stories.jkrowling.com/faqs/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#chroniclesOfNarnia">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Series"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Chronicles of Narnia book series.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.cslewis.com/us/about-cs-lewis/</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#newberyMedal">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#LiteraryAward"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The John Newbery Medal.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.ala.org/awards/books-media/john-newbery-medal</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#w2">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#AwardWin"/>
+  <ofAward rdf:resource="#newberyMedal"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reified award-win event for The Giver's 1994 John Newbery Medal.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.ala.org/winner/giver</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#english">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Language"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The English language.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project vocabulary / language individual.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#friendshipContent">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Friendship"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A named content individual used in the Friendship content examples.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic content instance; class meaning defined by project ontology.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#adventureContent">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Content"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A generic content individual used in the Narnia test record.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic content instance; class meaning defined by project ontology.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#schoolLibrary">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Library"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A synthetic school-library individual for the holdings query.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic library instance.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#charlottesWebCopy1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#LibraryCopy"/>
+  <heldBy rdf:resource="#schoolLibrary"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic library copy of Charlotte's Web held by the school library.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic library-copy instance.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#adultAudience">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#AdultAudience"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain vocabulary</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Named audience individual representing adult readers.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project vocabulary.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#illustratorX">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdf:type rdf:resource="#Person"/>
+  <dataRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test data</dataRole>
+  <recordOrigin rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proposed for OWL</recordOrigin>
+  <descriptionNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic illustrator individual used only by the mathBook test case; avoids assigning a fictitious role to Dick Bruna.</descriptionNote>
+  <sourceEvidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic test individual; not a real person.</sourceEvidence>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ChildrenAudience"/>
+    <rdf:Description rdf:about="#YoungAdultAudience"/>
+    <rdf:Description rdf:about="#AdultAudience"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
