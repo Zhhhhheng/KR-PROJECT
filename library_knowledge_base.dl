@@ -1,0 +1,267 @@
+% Library Domain Datalog program; syntax follows Lecture 8 Nemo.
+
+% 1. Facts (ABox / input data)
+fantasy(the_hobbit).
+has_target_audience(the_hobbit, children_audience).
+has_author(the_hobbit, jrr_tolkien).
+has_copy(the_hobbit, hobbit_copy1).
+edition_of(the_hobbit, hobbit_work).
+in_language(the_hobbit, english).
+book(de_hobbit).
+translation_of(de_hobbit, the_hobbit).
+edition_of(de_hobbit, hobbit_work).
+has_author(de_hobbit, jrr_tolkien).
+in_language(de_hobbit, dutch).
+fantasy(hp_goblet_of_fire).
+has_author(hp_goblet_of_fire, jk_rowling).
+part_of_series(hp_goblet_of_fire, harry_potter).
+received(hp_goblet_of_fire, w1).
+in_language(hp_goblet_of_fire, english).
+series(harry_potter).
+award_win(w1).
+of_award(w1, hugo_award).
+literary_award(hugo_award).
+person(jk_rowling).
+book(nijntje).
+content_complete(nijntje).
+has_author(nijntje, dick_bruna).
+has_illustrator(nijntje, dick_bruna).
+has_target_audience(nijntje, children_audience).
+contains_content(nijntje, friendship_content).
+in_language(nijntje, dutch).
+person(dick_bruna).
+language(dutch).
+publisher(penguin_random_house).
+isbn(isbn9780451524935).
+fiction(nineteen_eighty_four).
+has_isbn(nineteen_eighty_four, isbn9780451524935).
+has_author(nineteen_eighty_four, george_orwell).
+in_language(nineteen_eighty_four, english).
+hardcover(the_hobbit_hardcover).
+edition_of(the_hobbit_hardcover, hobbit_work).
+has_author(the_hobbit_hardcover, jrr_tolkien).
+has_publisher(the_hobbit_hardcover, penguin_random_house).
+in_language(the_hobbit_hardcover, english).
+paperback(the_hobbit_paperback).
+edition_of(the_hobbit_paperback, hobbit_work).
+has_author(the_hobbit_paperback, jrr_tolkien).
+in_language(the_hobbit_paperback, english).
+e_book(the_hobbit_ebook).
+edition_of(the_hobbit_ebook, hobbit_work).
+has_author(the_hobbit_ebook, jrr_tolkien).
+in_language(the_hobbit_ebook, english).
+audiobook(the_hobbit_audio).
+edition_of(the_hobbit_audio, hobbit_work).
+has_author(the_hobbit_audio, jrr_tolkien).
+in_language(the_hobbit_audio, english).
+library(central_library).
+library_copy(hobbit_copy1).
+held_by(hobbit_copy1, central_library).
+loan(loan1).
+loan_for(loan1, hobbit_copy1).
+young_adult_audience(young_adult_audience).
+educational_content(math_content).
+non_fiction(math_book).
+contains_content(math_book, math_content).
+has_illustrator(math_book, illustrator_x).
+has_target_audience(math_book, children_audience).
+children_audience(children_audience).
+fiction(book_ya).
+has_target_audience(book_ya, young_adult_audience).
+literary_work(hobbit_work).
+fiction(book_adaptation).
+adaptation_of(book_adaptation, hobbit_work).
+fiction(book_a).
+has_sequel(book_a, book_b).
+fiction(book_b).
+person(jrr_tolkien).
+person(cs_lewis).
+person(jane_austen).
+person(eb_white).
+person(eric_carle).
+person(roald_dahl).
+person(george_orwell).
+person(lois_lowry).
+fantasy(the_lion_witch_wardrobe).
+has_author(the_lion_witch_wardrobe, cs_lewis).
+part_of_series(the_lion_witch_wardrobe, chronicles_of_narnia).
+has_target_audience(the_lion_witch_wardrobe, children_audience).
+in_language(the_lion_witch_wardrobe, english).
+contains_content(the_lion_witch_wardrobe, adventure_content).
+fiction(pride_and_prejudice).
+has_author(pride_and_prejudice, jane_austen).
+in_language(pride_and_prejudice, english).
+has_target_audience(pride_and_prejudice, adult_audience).
+fiction(charlottes_web).
+has_author(charlottes_web, eb_white).
+in_language(charlottes_web, english).
+has_target_audience(charlottes_web, children_audience).
+contains_content(charlottes_web, friendship_content).
+has_copy(charlottes_web, charlottes_web_copy1).
+fiction(very_hungry_caterpillar).
+has_author(very_hungry_caterpillar, eric_carle).
+has_illustrator(very_hungry_caterpillar, eric_carle).
+has_target_audience(very_hungry_caterpillar, children_audience).
+in_language(very_hungry_caterpillar, english).
+fiction(matilda).
+has_author(matilda, roald_dahl).
+has_target_audience(matilda, children_audience).
+in_language(matilda, english).
+fiction(animal_farm).
+has_author(animal_farm, george_orwell).
+in_language(animal_farm, english).
+has_target_audience(animal_farm, adult_audience).
+fiction(the_giver).
+has_author(the_giver, lois_lowry).
+has_target_audience(the_giver, young_adult_audience).
+in_language(the_giver, english).
+received(the_giver, w2).
+fantasy(philosophers_stone).
+has_author(philosophers_stone, jk_rowling).
+part_of_series(philosophers_stone, harry_potter).
+has_sequel(philosophers_stone, chamber_of_secrets).
+in_language(philosophers_stone, english).
+has_target_audience(philosophers_stone, children_audience).
+fantasy(chamber_of_secrets).
+has_author(chamber_of_secrets, jk_rowling).
+part_of_series(chamber_of_secrets, harry_potter).
+in_language(chamber_of_secrets, english).
+has_target_audience(chamber_of_secrets, children_audience).
+series(chronicles_of_narnia).
+literary_award(newbery_medal).
+award_win(w2).
+of_award(w2, newbery_medal).
+language(english).
+friendship(friendship_content).
+content(adventure_content).
+library(school_library).
+library_copy(charlottes_web_copy1).
+held_by(charlottes_web_copy1, school_library).
+adult_audience(adult_audience).
+person(illustrator_x).
+
+% Subclass / taxonomy rules
+fiction(?b) :- fantasy(?b).
+book(?b) :- fiction(?b).
+book(?b) :- non_fiction(?b).
+book(?b) :- hardcover(?b).
+book(?b) :- paperback(?b).
+book(?b) :- e_book(?b).
+book(?b) :- audiobook(?b).
+audience(?a) :- children_audience(?a).
+audience(?a) :- young_adult_audience(?a).
+audience(?a) :- adult_audience(?a).
+content(?c) :- friendship(?c).
+content(?c) :- educational_content(?c).
+content(?c) :- mature_content(?c).
+organization(?o) :- publisher(?o).
+organization(?o) :- library(?o).
+literary_work(?w) :- adaptation(?w).
+
+% Domain / range consequences and inverse relations
+book(?b) :- has_author(?b, ?p).
+person(?p) :- has_author(?b, ?p).
+book(?b) :- has_illustrator(?b, ?p).
+person(?p) :- has_illustrator(?b, ?p).
+book(?b) :- has_target_audience(?b, ?a).
+audience(?a) :- has_target_audience(?b, ?a).
+book(?b) :- contains_content(?b, ?c).
+content(?c) :- contains_content(?b, ?c).
+book(?b) :- part_of_series(?b, ?s).
+series(?s) :- part_of_series(?b, ?s).
+book(?b) :- translation_of(?b, ?source).
+book(?source) :- translation_of(?b, ?source).
+book(?b) :- in_language(?b, ?language).
+language(?language) :- in_language(?b, ?language).
+book(?b) :- received(?b, ?win).
+award_win(?win) :- received(?b, ?win).
+award_win(?win) :- of_award(?win, ?award).
+literary_award(?award) :- of_award(?win, ?award).
+book(?b) :- has_publisher(?b, ?publisher).
+publisher(?publisher) :- has_publisher(?b, ?publisher).
+book(?b) :- has_isbn(?b, ?isbn).
+isbn(?isbn) :- has_isbn(?b, ?isbn).
+book(?b) :- has_copy(?b, ?copy).
+library_copy(?copy) :- has_copy(?b, ?copy).
+library_copy(?copy) :- held_by(?copy, ?library).
+library(?library) :- held_by(?copy, ?library).
+loan(?loan) :- loan_for(?loan, ?copy).
+library_copy(?copy) :- loan_for(?loan, ?copy).
+book(?b) :- has_sequel(?b, ?sequel).
+book(?sequel) :- has_sequel(?b, ?sequel).
+book(?b) :- has_previous_book(?b, ?previous).
+book(?previous) :- has_previous_book(?b, ?previous).
+book(?b) :- adaptation_of(?b, ?work).
+literary_work(?work) :- adaptation_of(?b, ?work).
+book(?b) :- edition_of(?b, ?work).
+literary_work(?work) :- edition_of(?b, ?work).
+book(?b) :- held_in(?b, ?library).
+library(?library) :- held_in(?b, ?library).
+is_author_of(?person, ?book) :- has_author(?book, ?person).
+has_author(?book, ?person) :- is_author_of(?person, ?book).
+has_previous_book(?book, ?previous) :- has_sequel(?previous, ?book).
+has_sequel(?previous, ?book) :- has_previous_book(?book, ?previous).
+
+% Defined classes
+author(?p) :- person(?p), is_author_of(?p, ?b), book(?b).
+translated_book(?b) :- book(?b), translation_of(?b, ?source), book(?source), in_language(?b, ?language), language(?language).
+series_book(?b) :- book(?b), part_of_series(?b, ?series), series(?series).
+illustrated_book(?b) :- book(?b), has_illustrator(?b, ?person), person(?person).
+picture_book(?b) :- illustrated_book(?b), has_target_audience(?b, ?audience), children_audience(?audience).
+childrens_fantasy_book(?b) :- fantasy(?b), has_target_audience(?b, ?audience), children_audience(?audience).
+prize_winning_book(?b) :- book(?b), received(?b, ?win), award_win(?win), of_award(?win, ?award), literary_award(?award).
+award_winning_author(?p) :- author(?p), is_author_of(?p, ?b), prize_winning_book(?b).
+dutch_book(?b) :- book(?b), in_language(?b, dutch).
+published_book(?b) :- book(?b), has_publisher(?b, ?publisher), publisher(?publisher).
+educational_book(?b) :- book(?b), contains_content(?b, ?content), educational_content(?content).
+young_adult_book(?b) :- book(?b), has_target_audience(?b, ?audience), young_adult_audience(?audience).
+illustrated_educational_book(?b) :- educational_book(?b), illustrated_book(?b).
+childrens_educational_book(?b) :- educational_book(?b), has_target_audience(?b, ?audience), children_audience(?audience).
+sequel_book(?b) :- book(?b), has_previous_book(?b, ?previous), book(?previous).
+book_with_sequel(?b) :- book(?b), has_sequel(?b, ?sequel), book(?sequel).
+adapted_book(?b) :- book(?b), adaptation_of(?b, ?work), literary_work(?work).
+library_available_book(?b) :- book(?b), has_copy(?b, ?copy), library_copy(?copy), held_by(?copy, ?library), library(?library).
+translated_children_book(?b) :- translated_book(?b), has_target_audience(?b, ?audience), children_audience(?audience).
+has_multiple_languages(?b) :- in_language(?b, ?l1), in_language(?b, ?l2), ?l1 != ?l2.
+monolingual_book(?b) :- book(?b), in_language(?b, ?language), ~has_multiple_languages(?b).
+
+% Q5: safe, stratified negation
+mature_content_in_book(?b) :- contains_content(?b, ?c), mature_content(?c).
+child_friendly_book(?b) :- book(?b), content_complete(?b), contains_content(?b, ?c), content(?c), ~mature_content_in_book(?b).
+
+% Q10: property-chain equivalent
+held_in(?b, ?library) :- has_copy(?b, ?copy), held_by(?copy, ?library).
+
+% Competency Question output predicates
+cq1_author(?book, ?author) :- book(?book), has_author(?book, ?author).
+cq2_illustrated_by(?book, ?illustrator) :- illustrated_book(?book), has_illustrator(?book, ?illustrator).
+cq3_series_membership(?book, ?series) :- series_book(?book), part_of_series(?book, ?series).
+cq4_prize_winning_book(?book) :- prize_winning_book(?book).
+cq5_child_friendly_book(?book) :- child_friendly_book(?book).
+cq6_picture_book(?book) :- picture_book(?book).
+cq7_book_language(?book, ?language) :- book(?book), in_language(?book, ?language).
+cq8_target_audience(?book, ?audience) :- book(?book), has_target_audience(?book, ?audience).
+cq9_sequel_relation(?book, ?sequel) :- book(?book), has_sequel(?book, ?sequel), book(?sequel).
+cq10_library_holding(?book, ?library) :- held_in(?book, ?library).
+cq11_award_winning_author(?author) :- award_winning_author(?author).
+% Q5 uses stratified negation (~), not Prolog's \+ operator.
+% Q5 is safe: ?b and ?c are bound by positive body atoms.
+% content_complete(nijntje). is explicit Datalog completeness metadata.
+% MonolingualBook uses a two-distinct-language test plus stratified negation.
+% Basic Datalog has no function symbols or existential generation of fresh individuals.
+% Disjunctive covering axioms, universal restrictions, qualified cardinality and global disjointness are not directly represented as ordinary positive Datalog rules.
+% Integrity constraints are not implemented in the Nemo subset used in Lecture 8.
+% Run this program with the Nemo web editor or CLI.
+
+% Output directives
+@output cq1_author.
+@output cq2_illustrated_by.
+@output cq3_series_membership.
+@output cq4_prize_winning_book.
+@output cq5_child_friendly_book.
+@output cq6_picture_book.
+@output cq7_book_language.
+@output cq8_target_audience.
+@output cq9_sequel_relation.
+@output cq10_library_holding.
+@output cq11_award_winning_author.
